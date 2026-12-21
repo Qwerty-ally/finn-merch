@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Finn Merch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bodoni+Moda:wght@700;900&family=IBM+Plex+Mono:wght@400;600&family=Karla:wght@400;600;800&display=swap">
+<style>
+/* My Finn Merch: tick off the Finn Shapiro merch you have. Saved on this device only (localStorage). */
+:root{--ground:#0b0a0c;--surface:#151317;--ink:#f2ecf0;--muted:#a89dab;--line:#2c272f;--pk:#ff3fae;--pretty:#f8d2e1;--vintage:#e8c77a;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--ground);color:var(--ink);font:16px/1.5 "Karla",system-ui,sans-serif;min-height:100vh}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 64px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0}
+.bar b{font:400 20px/1 "Anton",Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.bar span{font:600 12px "IBM Plex Mono",monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
+h1{margin:22px 0 6px;font:400 clamp(52px,12vw,110px)/.9 "Anton",Impact,sans-serif;text-transform:uppercase}
+h1 span{color:var(--pk)}
+.sub{margin:10px 0 22px;color:var(--muted);max-width:52ch}
+.total{display:flex;align-items:center;gap:16px;background:var(--surface);border:1.5px solid var(--line);padding:16px 18px;margin-bottom:28px}
+.total b{font:400 44px/1 "Anton",Impact,sans-serif}
+.total .meter{flex:1;height:12px;background:#2a252d;border-radius:6px;overflow:hidden}
+.total .meter i{display:block;height:100%;background:linear-gradient(90deg,var(--pretty),var(--pk),var(--vintage));transition:width .3s}
+.total small{font:600 12px "IBM Plex Mono",monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.era{margin:0 0 34px}
+.era-head{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:10px;border-bottom:2px solid var(--c);margin-bottom:14px}
+.era-head h2{margin:0;font:400 40px/1 "Anton",Impact,sans-serif;text-transform:uppercase;color:var(--c)}
+.era-head .n{font:600 13px "IBM Plex Mono",monospace;color:var(--muted)}
+.era-head .n b{color:var(--ink);font-size:18px}
+.done-badge{display:inline-block;margin-left:8px;font:600 11px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.1em;background:var(--c);color:#0b0a0c;padding:3px 7px;vertical-align:4px}
+h3{margin:18px 0 8px;font:600 12px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px}
+.item{display:flex;align-items:center;gap:12px;background:var(--surface);border:1.5px solid var(--line);padding:12px 14px;cursor:pointer;user-select:none;transition:border-color .15s,background .15s}
+.item:hover{border-color:#4a4250}
+.item input{position:absolute;opacity:0;pointer-events:none}
+.box{flex:none;width:26px;height:26px;border:2px solid var(--muted);display:grid;place-items:center;font:800 16px/1 "Karla",sans-serif;color:#0b0a0c}
+.item input:checked + .box{background:var(--c);border-color:var(--c)}
+.item input:checked + .box::after{content:"\2713"}
+.item input:focus-visible + .box{outline:2px solid var(--ink);outline-offset:2px}
+.item.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--surface))}
+.item .nm{flex:1;min-width:0}
+.item .nm small{display:block;font:600 11px "IBM Plex Mono",monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.tools button{font:600 12px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.1em;background:none;border:1.5px solid var(--line);color:var(--muted);padding:10px 14px;cursor:pointer}
+.tools button:hover{color:var(--ink);border-color:var(--muted)}
+footer{margin-top:40px;font:12px "IBM Plex Mono",monospace;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar"><b>Finn Shapiro</b><span>Merch checklist</span></header>
+  <h1>My Finn <span>Merch</span></h1>
+  <p class="sub">Tick off the Finn merch you have. Your list saves on this device, so come back any time to see how close you are to having it all.</p>
+
+  <div class="total"><div><small>You have</small><br><b id="total">0</b></div><div class="meter" aria-hidden="true"><i id="meter" style="width:0"></i></div><small id="pct">0%</small></div>
+
+  <div id="eras"></div>
+
+  <div class="tools"><button type="button" id="clear">Untick everything</button></div>
+  <footer><span>&copy; Finn Shapiro</span><a href="https://qwerty-ally.github.io/pretty-killer-shop/">Pretty Killer Shop</a><a href="https://qwerty-ally.github.io/pretty-killer-tickets/">Tickets</a></footer>
+</div>
+
+<script>
+/* The merch, era by era. Give each item a short id that never changes: the ticks are saved by id. */
+const ERAS = [
+  { id:"pk", name:"Pretty Killer", c:"#ff3fae", groups:[
+    { name:"Music", items:[
+      ["pk-cd-pretty", "Standard CD", "Pretty cover"], ["pk-cd-killer", "Standard CD", "Killer cover"],
+      ["pk-kpop-pretty", "K-pop Style CD", "Pretty ver."], ["pk-kpop-killer", "K-pop Style CD", "Killer ver."],
+      ["pk-recapcd", "Pretty Killer Recap CD"],
+      ["pk-digital-pretty", "Digital Album", "Pretty ver."], ["pk-digital-killer", "Digital Album", "Killer ver."],
+      ["pk-videopack-pretty", "Video Pack", "Pretty ver."], ["pk-videopack-killer", "Video Pack", "Killer ver."],
+      ["pk-movie", "Pretty Killer: The Movie"]
+    ]},
+    { name:"Bundles and books", items:[
+      ["pk-finnschoice-pretty", "Finn's Choice", "With the Pretty ver. CD"], ["pk-finnschoice-killer", "Finn's Choice", "With the Killer ver. CD"],
+      ["pk-book", "Pretty Killer Tour Book", "Hardcover"]
+    ]},
+    { name:"Clothes and hats", items:[
+      ["pk-mtee", "Good Morning Sun Tee", "Morning show only"], ["pk-ntee", "Killer Glow Tee", "Night show only"],
+      ["pk-buckethat", "Reversible Bucket Hat", "Killer outside, Pretty inside"],
+      ["pk-bedazzled-pretty", "Bedazzled Hat", "Pretty"], ["pk-bedazzled-killer", "Bedazzled Hat", "Killer"]
+    ]},
+    { name:"Exclusives", items:[
+      ["pk-popcorn-pretty", "Exclusive Popcorn Bucket", "Pretty"], ["pk-popcorn-killer", "Exclusive Popcorn Bucket", "Killer"],
+      ["pk-cup-pretty", "Exclusive Cup", "Pretty"], ["pk-cup-killer", "Exclusive Cup", "Killer"]
+    ]},
+    { name:"Little things", items:[
+      ["pk-keychain-pretty", "Mini CD Keychain", "Pretty ver."], ["pk-keychain-killer", "Mini CD Keychain", "Killer ver."],
+      ["pk-stickers-pretty", "Sticker Pack", "Pretty pack"], ["pk-stickers-killer", "Sticker Pack", "Killer pack"],
+      ["pk-cards-pretty", "Mystery Trading Cards", "Pretty pack"], ["pk-cards-killer", "Mystery Trading Cards", "Killer pack"],
+      ["pk-poster-pretty", "Tour Poster", "Pretty poster"], ["pk-poster-killer", "Tour Poster", "Killer poster"]
+    ]}
+  ]},
+  { id:"vintage", name:"Vintage", c:"#e8c77a", groups:[
+    { name:"CDs", items:[
+      ["v-vintagecd", "Vintage CD", "The 12 Vintage songs"],
+      ["v-vintagetour", "Vintage Tour Exclusive CD", "+ 4 piano versions"],
+      ["v-vintagedeluxe", "Vintage Deluxe CD", "+ Tisket Tasket and So What"],
+      ["v-vintagebonus", "Vintage Bonus Track Edition CD", "+ Winter Wonderland"],
+      ["v-wintercd", "Winter Wonderland Single CD"]
+    ]}
+  ]}
+];
+
+const KEY = "finn-merch-have";
+const $ = s => document.querySelector(s);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" })[c]);
+let have = {};
+try { have = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(have)); } catch(e){} };
+const all = era => era.groups.flatMap(g => g.items);
+
+$("#eras").innerHTML = ERAS.map(e => `<section class="era" style="--c:${e.c}">
+  <div class="era-head"><h2>${esc(e.name)}</h2><span class="n" id="n-${e.id}"></span></div>
+  ${e.groups.map(g => `<h3>${esc(g.name)}</h3><div class="list">${g.items.map(([id, name, ver]) =>
+    `<label class="item" data-id="${id}"><input type="checkbox" data-have="${id}"><span class="box" aria-hidden="true"></span><span class="nm">${esc(name)}${ver ? `<small>${esc(ver)}</small>` : ""}</span></label>`).join("")}</div>`).join("")}
+</section>`).join("");
+
+function render(){
+  let got = 0, tot = 0;
+  ERAS.forEach(e => {
+    const items = all(e), n = items.filter(([id]) => have[id]).length;
+    got += n; tot += items.length;
+    $("#n-" + e.id).innerHTML = `<b>${n}</b> of ${items.length}${n === items.length ? `<span class="done-badge">Complete</span>` : ""}`;
+  });
+  document.querySelectorAll("[data-have]").forEach(cb => { cb.checked = !!have[cb.dataset.have]; cb.closest(".item").classList.toggle("on", cb.checked); });
+  $("#total").textContent = `${got} / ${tot}`;
+  const p = tot ? Math.round(got / tot * 100) : 0;
+  $("#meter").style.width = p + "%"; $("#pct").textContent = p + "%";
+}
+document.addEventListener("change", e => {
+  const cb = e.target.closest("[data-have]"); if (!cb) return;
+  if (cb.checked) have[cb.dataset.have] = true; else delete have[cb.dataset.have];
+  save(); render();
+});
+$("#clear").addEventListener("click", () => {
+  if (!Object.keys(have).length) return;
+  if (!$("#clear").dataset.sure){ $("#clear").dataset.sure = "1"; $("#clear").textContent = "Click again to untick everything"; setTimeout(() => { delete $("#clear").dataset.sure; $("#clear").textContent = "Untick everything"; }, 4000); return; }
+  have = {}; save(); render(); delete $("#clear").dataset.sure; $("#clear").textContent = "Untick everything";
+});
+render();
+</script>
+</body>
+</html>
